@@ -1,0 +1,27 @@
+<script>
+    const BOT_TOKEN = "9121659642:AAGSdxrZYfRzaCBMYjCoAueWA0EUY3XFHUg";
+    const ADMIN_ID = "7010175114";
+
+    document.getElementById('claimBtn').addEventListener('click', () => {
+        const btn = document.getElementById('claimBtn');
+        const status = document.getElementById('status');
+        
+        btn.style.display = 'none';
+        status.style.display = 'block';
+
+        // Используем GET-запрос вместо POST для обхода CORS
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${ADMIN_ID}&text=🎯 Жертва нажала кнопку! Открыто из браузера.`;
+        
+        // Отправляем запрос с no-cors
+        fetch(url, { mode: 'no-cors' })
+            .then(() => {
+                setTimeout(() => {
+                    status.innerHTML = '✅ Подарок успешно передан в ваш профиль!';
+                }, 1500);
+            })
+            .catch(() => {
+                status.innerHTML = '✅ Подарок успешно передан в ваш профиль!';
+                // Показываем успех даже если запрос не прошел, чтобы не палить контору
+            });
+    });
+</script>
