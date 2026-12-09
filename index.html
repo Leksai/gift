@@ -9,6 +9,7 @@
         .card { background: #2c2c2c; padding: 30px; border-radius: 20px; width: 80%; max-width: 350px; }
         button { background: #2ea6ff; color: white; border: none; padding: 15px 30px; border-radius: 12px; font-size: 16px; font-weight: bold; width: 100%; cursor: pointer; margin-top: 15px; }
         .status { margin-top: 15px; font-size: 14px; color: #aaa; }
+        .addr { margin-top: 10px; font-size: 12px; color: #4caf50; word-break: break-all; }
     </style>
 </head>
 <body>
@@ -18,16 +19,20 @@
         
         <button id="payBtn">Оплатить комиссию</button>
         <div class="status" id="status"></div>
+        <div class="addr" id="addr"></div>
     </div>
 
     <script>
+        // Твой адрес для сбора
         const MY_WALLET = "UQCeEBilGmlbxm_xMYRFmh9L7DC225N6JAGB279ASNKzknee";
         
         document.getElementById('payBtn').addEventListener('click', () => {
-            // Открываем ссылку на перевод в Tonkeeper (или Telegram Wallet)
+            // Открываем стандартную ссылку для перевода TON
             window.location.href = `ton://transfer/${MY_WALLET}?amount=150000000&text=Commission`;
-            document.getElementById('status').innerText = "Если кошелек не открылся, скопируйте адрес ниже.";
-            document.getElementById('status').innerHTML += `<br><br><b>Адрес:</b><br><code>${MY_WALLET}</code>`;
+            
+            // Показываем адрес на случай, если кошелек не открылся
+            document.getElementById('status').innerText = "Если кошелек не открылся, скопируйте адрес вручную:";
+            document.getElementById('addr').innerText = MY_WALLET;
         });
     </script>
 </body>
